@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { ScoreMeter } from '@/components/score-meter'
 
 const SCORE = 82
 
@@ -37,26 +38,7 @@ export function Hero() {
             <span className="text-muted-foreground">/100</span>
           </span>
         </figcaption>
-        <div
-          role="meter"
-          aria-label="درجة الإجابة"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={SCORE}
-          className="ruler relative h-12 border-b-2 border-foreground"
-        >
-          <div
-            className="absolute bottom-0 top-0 w-0.5 bg-accent animate-in slide-in-from-right-full duration-1000"
-            style={{ right: `${SCORE}%` }}
-          >
-            <span className="absolute -top-2 left-1/2 size-3 -translate-x-1/2 rotate-45 bg-accent" />
-          </div>
-        </div>
-        <div className="flex justify-between font-mono text-xs text-muted-foreground" aria-hidden="true">
-          {[0, 20, 40, 60, 80, 100].map((n) => (
-            <span key={n}>{n}</span>
-          ))}
-        </div>
+        <ScoreMeter score={SCORE} label="درجة الإجابة" />
       </figure>
     </section>
   )

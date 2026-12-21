@@ -3,6 +3,7 @@ import { Hero } from '@/components/hero'
 import { Criteria } from '@/components/criteria'
 import { Process } from '@/components/process'
 import { SiteFooter } from '@/components/site-footer'
+import { Evaluator } from '@/components/evaluator'
 
 export default function Page() {
   return (
@@ -12,6 +13,7 @@ export default function Page() {
         <Hero />
         <Criteria />
         <Process />
+        <Evaluator />
       </main>
       <SiteFooter />
     </>

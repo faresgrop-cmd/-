@@ -33,3 +33,10 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+.env
+.env.*
+!.env.example
+node_modules/
+.vercel/
+*.log

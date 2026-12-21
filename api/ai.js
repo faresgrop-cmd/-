@@ -1,0 +1,2 @@
+// Endpoint deliberately disabled until authentication and rate limiting are implemented.
+export default async function handler(req,res){if(req.method!=='POST')return res.status(405).json({error:'method_not_allowed'});if(process.env.MEYAR_AI_ENABLED!=='true'||!process.env.OPENAI_API_KEY)return res.status(503).json({error:'ai_not_configured',message:'خدمة المساعد الذكي غير مفعّلة بعد.'});return res.status(503).json({error:'production_guard_required',message:'يجب تجهيز المصادقة وحدود الاستخدام قبل التفعيل.'})}

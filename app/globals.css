@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-plex-arabic), 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  --color-tick: var(--tick);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.975 0.004 200);
+  --foreground: oklch(0.22 0.025 230);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.025 230);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.025 230);
+  --primary: oklch(0.42 0.085 200);
+  --primary-foreground: oklch(0.985 0.004 200);
+  --secondary: oklch(0.93 0.012 200);
+  --secondary-foreground: oklch(0.22 0.025 230);
+  --muted: oklch(0.94 0.008 200);
+  --muted-foreground: oklch(0.47 0.02 230);
+  --accent: oklch(0.8 0.15 75);
+  --accent-foreground: oklch(0.22 0.025 230);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.88 0.012 200);
+  --input: oklch(0.88 0.012 200);
+  --ring: oklch(0.42 0.085 200);
+  --tick: oklch(0.22 0.025 230 / 35%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+.ruler {
+  background-image:
+    repeating-linear-gradient(to left, var(--tick) 0 1px, transparent 1px 100%),
+    repeating-linear-gradient(to left, var(--tick) 0 1px, transparent 1px 100%);
+  background-size:
+    10% 100%,
+    2% 40%;
+  background-repeat: repeat-x;
+  background-position:
+    right bottom,
+    right bottom;
+}
